@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROVEX — Play anything</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">R</span><span>ROVEX</span></div>
+    <div class="nav-label">MENU</div>
+    <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+    <button class="nav" data-page="discover"><span>⌕</span> Discover</button>
+    <button class="nav" data-page="avatar"><span>◉</span> Avatar</button>
+    <button class="nav" data-page="friends"><span>♧</span> Friends</button>
+    <button class="nav" data-page="create"><span>＋</span> Create</button>
+    <div class="sidebar-bottom"><div class="online-dot"></div><span>All systems online</span><div class="version">BETA</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">ROVEX <span>/</span> <b id="crumb">Home</b></div><div class="top-actions"><div class="currency-pill"><span class="coin-icon">V</span><b id="coinBalance">0</b><small>VEXBUX</small></div><div class="search"><span>⌕</span><input id="search" placeholder="Search games..." /></div><button class="icon-btn" title="Notifications">♢</button><div class="profile"><div class="mini-avatar" id="miniAvatar">R</div><span id="playerNameTop">Rover</span></div></div></header>
+    <section id="homePage" class="page active">
+      <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR NEXT ADVENTURE STARTS HERE</div><h1>Play your<br><em>kind of game.</em></h1><p>Explore new worlds, meet players, and find your next favorite experience.</p><button class="primary" id="heroExplore">Explore games <span>→</span></button></div><div class="hero-art"><div class="planet planet-a"></div><div class="planet planet-b"></div><div class="block block-a"></div><div class="block block-b"></div><div class="block block-c"></div><div class="avatar-art"><div class="avatar-head"><i></i><i></i><b></b></div><div class="avatar-body"></div></div><div class="floating-tag">ROVEX WORLD</div></div></div>
+      <div class="section-head"><div><div class="eyebrow muted">PICK YOUR ADVENTURE</div><h2>Popular experiences</h2></div><button class="text-btn" data-goto="discover">See all <span>→</span></button></div>
+      <div class="game-grid" id="homeGames"></div>
+      <div class="section-head second"><div><div class="eyebrow muted">JUMP BACK IN</div><h2>Choose a world</h2></div></div>
+      <div class="world-strip"><div class="world-chip"><span>🌴</span><div><b>Tropical Islands</b><small>Explore & discover</small></div><button data-play="islands">Play →</button></div><div class="world-chip"><span>🏙️</span><div><b>Neon City</b><small>Hang out with friends</small></div><button data-play="city">Play →</button></div><div class="world-chip"><span>🧗</span><div><b>Sky Obby</b><small>Jump to the top</small></div><button data-play="obby">Play →</button></div></div>
+    </section>
+    <section id="discoverPage" class="page"><div class="page-title"><div class="eyebrow muted">FIND SOMETHING NEW</div><h1>Discover games</h1><p>Choose a world and jump straight into the action.</p></div><div class="filters"><button class="filter active" data-filter="all">All games</button><button class="filter" data-filter="adventure">Adventure</button><button class="filter" data-filter="obby">Obby</button><button class="filter" data-filter="social">Social</button></div><div class="game-grid discover-grid" id="allGames"></div></section>
+    <section id="avatarPage" class="page"><div class="page-title"><div class="eyebrow muted">MAKE IT YOURS</div><h1>Your avatar</h1><p>Pick a look that feels like you.</p></div><div class="avatar-panel"><div class="avatar-preview"><div class="big-avatar" id="bigAvatar"><div class="big-head"><i></i><i></i><b></b></div><div class="big-body"></div><div class="big-leg left"></div><div class="big-leg right"></div></div></div><div class="avatar-options"><h2>Customize style</h2><label>Display name<input id="nameInput" maxlength="18" value="Rover"></label><div class="option-label">Avatar color</div><div class="swatches"><button class="swatch selected" data-color="#8b5cf6" style="--swatch:#8b5cf6"></button><button class="swatch" data-color="#23c7a5" style="--swatch:#23c7a5"></button><button class="swatch" data-color="#ff9d4d" style="--swatch:#ff9d4d"></button><button class="swatch" data-color="#f15b8d" style="--swatch:#f15b8d"></button><button class="swatch" data-color="#4b9cff" style="--swatch:#4b9cff"></button></div><button class="primary" id="saveAvatar">Save avatar</button><small class="hint">Your name and color are saved in this browser.</small></div></div></section>
+    <section id="friendsPage" class="page"><div class="page-title"><div class="eyebrow muted">DON'T PLAY ALONE</div><h1>Friends</h1><p>Find people to explore ROVEX with.</p></div><div class="empty-panel"><div class="empty-icon">♧</div><h2>Your crew starts here</h2><p>Friend invites and online presence are coming soon. For now, share your game link and join the same world.</p><button class="primary" id="copyLink">Copy game link</button></div></section>
+    <section id="createPage" class="page"><div class="page-title"><div class="eyebrow muted">BUILD YOUR WORLD</div><h1>Create</h1><p>Start with a template and make it your own.</p></div><div class="create-grid"><div class="create-card"><span>🧱</span><h2>Obby template</h2><p>A jumping course with platforms and checkpoints.</p><button class="outline" data-play="obby">Try template →</button></div><div class="create-card"><span>🌴</span><h2>Island template</h2><p>A bright open world ready to explore.</p><button class="outline" data-play="islands">Try template →</button></div><div class="create-card"><span>🏙️</span><h2>City template</h2><p>A social hangout with room to roam.</p><button class="outline" data-play="city">Try template →</button></div></div><p class="hint create-note">World editing and publishing tools are planned for a future version.</p></section>
+  </main>
+</div>
+<div class="game-overlay" id="gameOverlay"><div class="game-top"><button class="back-btn" id="leaveGame">← Back</button><div><b id="gameTitle">Sky Obby</b><small id="playerCount">Connecting...</small></div><div class="game-help">Move with <b>WASD</b> or <b>arrow keys</b></div></div><canvas id="gameCanvas" width="800" height="450"></canvas><div class="game-bottom"><span id="gameTip">Reach the glowing goal!</span><span>ROVEX MULTIPLAYER BETA</span></div></div>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
